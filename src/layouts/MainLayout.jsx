@@ -48,20 +48,20 @@ const MainLayout = ({ children }) => {
   ];
 
   return (
-    <div className="flex min-h-screen bg-slate-950 text-white overflow-hidden">
+    <div className="flex min-h-screen bg-slate-950 text-white overflow-x-hidden">
       {/* Backdrop overlay for mobile */}
-      {isSidebarOpen && (
-        <div 
-          className="fixed inset-0 z-40 bg-black/60 backdrop-blur-sm lg:hidden transition-opacity duration-300"
-          onClick={() => setIsSidebarOpen(false)}
-        />
-      )}
+      <div 
+        className={`fixed inset-0 z-40 bg-black/60 backdrop-blur-sm lg:hidden transition-all duration-300 ${
+          isSidebarOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'
+        }`}
+        onClick={() => setIsSidebarOpen(false)}
+      />
 
       {/* Sidebar */}
       <aside 
         className={`fixed inset-y-0 left-0 z-50 w-64 bg-slate-900/50 backdrop-blur-xl border-r border-slate-800 transform transition-transform duration-300 ease-in-out ${
           isSidebarOpen ? 'translate-x-0' : '-translate-x-full'
-        } lg:relative lg:translate-x-0`}
+        } lg:sticky lg:top-0 lg:h-screen lg:translate-x-0`}
       >
         <div className="flex flex-col h-full">
           {/* Logo Section */}
@@ -126,7 +126,7 @@ const MainLayout = ({ children }) => {
       </aside>
 
       {/* Main Content Area */}
-      <main className="flex-1 flex flex-col min-w-0 h-screen overflow-y-auto">
+      <main className="flex-1 flex flex-col min-w-0">
         {/* Header */}
         <header className="sticky top-0 z-30 flex items-center justify-between px-6 py-4 bg-slate-950/80 backdrop-blur-md border-b border-slate-800 lg:hidden">
           <button 
@@ -147,7 +147,7 @@ const MainLayout = ({ children }) => {
         </header>
 
         {/* Page Content */}
-        <div className="p-6 lg:p-10 max-w-7xl mx-auto w-full">
+        <div className="p-4 sm:p-6 lg:p-10 max-w-7xl mx-auto w-full">
           {children}
         </div>
       </main>
