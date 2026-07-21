@@ -19,6 +19,7 @@ import InvoiceReport from './pages/InvoiceReport';
 import InvoicePayments from './pages/InvoicePayments';
 import ItemwiseReport from './pages/ItemwiseReport';
 import PaymentwiseReport from './pages/PaymentwiseReport';
+import Settings from './pages/Settings';
 import MainLayout from './layouts/MainLayout';
 
 const ProtectedRoute = ({ children }) => {
@@ -194,6 +195,16 @@ function App() {
             <ProtectedRoute>
               <MainLayout>
                 <InvoicePayments />
+              </MainLayout>
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/settings"
+          element={
+            <ProtectedRoute>
+              <MainLayout>
+                <Settings />
               </MainLayout>
             </ProtectedRoute>
           }
